@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which height counts? — Samuel John E. Parreño</title>
+<meta name="author" content="Samuel John E. Parreño">
+<meta name="description" content="Compare a right prism with a leaning prism. Slide the top, move a horizontal cut and use Cavalieri’s principle to explain what happens to the volume.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;border-top:5px solid #424242;color:#202d39;font:17px/1.5 "Helvetica Neue",Arial,sans-serif}
+header{border-bottom:1px solid #ddd}
+nav,main,footer{max-width:1040px;margin:auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+a{color:#176193;text-underline-offset:4px}nav a{text-decoration:none;color:#383838}nav a:first-child{font-size:24px;font-weight:300;letter-spacing:-.7px}a:hover{text-decoration:underline}
+h1,h2{font-family:Georgia,"Liberation Serif",serif;font-weight:400;line-height:1.1;letter-spacing:-.025em}
+h1{font-size:clamp(36px,5vw,56px);margin:8px 0 14px}
+h2{font-size:33px;margin:0 0 10px}
+p{margin:0 0 14px}
+.course{color:#007268;font-size:15px;font-weight:bold;margin:32px 0 0}
+.layout{display:grid;grid-template-columns:1.87fr 1fr;gap:34px;align-items:center;margin-top:25px;padding:20px 0 26px;border-top:1px solid #ccd7dc}
+figure{margin:0;min-width:0}svg{width:100%;display:block;background:#f6f9fa}
+figcaption{font:16px/1.45 Georgia,"Liberation Serif",serif;margin-top:10px;color:#3e5261;min-height:46px}
+label{display:block;font-weight:500}output{float:right;color:#00685f;font-weight:600;font-variant-numeric:tabular-nums}
+input,button{font:inherit;accent-color:#007268}
+input[type=range]{display:block;width:100%;height:30px;margin:2px 0 10px}
+button{background:#006b61;color:#fff;border:1px solid #006b61;border-radius:3px;padding:9px 15px;cursor:pointer;margin:4px 6px 4px 0}
+button.light{background:#fff;color:#006b61}button:hover{background:#144a44;color:white}
+:focus-visible{outline:3px solid #a54900;outline-offset:3px}
+input[type=number]{width:112px;max-width:40%;border:1px solid #829098;border-radius:3px;padding:9px}
+input[type=checkbox]{width:18px;height:18px;margin:0 6px 0 0;vertical-align:middle}
+#readings{font-size:15px;margin:15px 0 0;padding-top:10px;border-top:1px solid #dce3e6}
+#readings b{float:right;color:#17384a}
+small{font-size:15px}
+section:not(.layout),footer{border-top:1px solid #ccd7dc;padding-top:26px;padding-bottom:24px}
+#predict{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#result,article p{color:#00685f;margin:8px 0 0}
+details{margin:18px 0 0;max-width:760px}summary{cursor:pointer;color:#175d88}
+details p{margin:12px 0}
+.questions{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:8px}
+article{border-top:1px solid #e0e7e8;padding:18px 0}
+article label{min-height:86px}
+footer{font-size:14px;color:#51616b}
+@media(max-width:790px){
+.layout,.questions{grid-template-columns:1fr;gap:12px}
+nav,main,footer{padding-left:18px;padding-right:18px}
+nav a:first-child{font-size:19px}nav{font-size:15px;min-height:54px}
+body{font-size:16px}.course{margin-top:19px}article label{min-height:0;margin-bottom:8px}
+.layout{margin-top:15px;padding-top:12px}figcaption{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header><nav><a href="https://samjohnparr.github.io/">Samuel John E. Parreño</a><a href="https://samjohnparr.github.io/teaching/">Teaching</a></nav></header>
+<main>
+<p class="course">Grade 11 General Mathematics</p>
+<h1>Which height counts?</h1>
+<p>Both prisms have an 8 cm by 6 cm base. Slide the top of B sideways. Does the longer edge give it more room?</p>
+<section class="layout" aria-label="Prism model">
+<figure><svg id="view" viewBox="0 0 640 424" role="img" aria-label="Two prisms"></svg><figcaption id="desc"></figcaption></figure>
+<div>
+<label>Sideways shift of B <output id="dx"></output><input id="offset" type="range" min="0" max="7" step=".5" value="5"></label>
+<label><span id="heightLabel">Height of both prisms</span> <output id="dy"></output><input id="ht" type="range" min="4" max="16" value="12"></label>
+<label>Cut above the base <output id="dz"></output><input id="cut" type="range" min="0" max="100" step="1" value="50"></label>
+<label style="margin:8px 0 14px"><input id="lock" type="checkbox">Keep A at 12 cm</label>
+<button class="light" id="change" aria-pressed="false">Side view</button><button class="light" id="reset">Reset</button>
+<p id="readings"></p>
+</div></section>
+<section>
+<h2>How much does B hold?</h2>
+<p>Use the measurements above. Switch to the side view if you’re unsure which length to use.</p>
+<form id="predict"><input type="number" id="guess" min="0" step="any" required aria-label="Volume of prism B in cubic centimeters"> cm³ <button>Check my answer</button></form><div id="result" role="status"></div>
+<details><summary>Why does sliding the top preserve volume?</summary>
+<p>Imagine a cut halfway up B. When the top moves 5 cm sideways, every point in the halfway section moves 2.5 cm. The rectangle keeps its size. A quarter of the way up, each point moves 1.25 cm. The same reasoning works at every level.</p>
+<p>As long as the two prisms stand between the same parallel planes, each horizontal cut gives two rectangles of equal area. By Cavalieri’s principle, the prisms have equal volumes.</p>
+<p>Now select “Keep A at 12 cm” and raise B to 15 cm. How much space do those three extra centimeters add?</p></details>
+</section>
+<section id="practice"><h2>Four questions to try</h2><p>Use the measurements in each question. Enter numbers only.</p><b id="score" aria-live="polite"></b><div class="questions" id="questions"></div><button class="light" id="again">Try all four again</button></section></main>
+<footer>Samuel John E. Parreño<br>Based on UP Open University, <i>Math C</i>, Module 14, Solid Mensuration, VA-6 and Theorem 14.6.</footer>
+<script>
+
+const $=s=>document.getElementById(s),fmt=x=>String(+x.toFixed(2))
+let side=false
+function draw(clear=true){
+ const a=+$('offset').value,h=+$('ht').value,t=+$('cut').value/100
+ const ha=$('lock').checked?12:h,level=t*Math.min(ha,h)
+ $('heightLabel').textContent=$('lock').checked?'Height of B':'Height of both prisms'
+ if(clear){$('result').textContent='';$('guess').value=''}
+ $('dx').textContent=a+' cm';$('dy').textContent=h+' cm';$('dz').textContent=fmt(level)+' cm'
+ let svg='',navy='#152e46',green='#007268'
+ const poly=(points,fill='none',c=navy,w=2,dash='')=>svg+='<polyline points="'+points.join(' ')+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'
+ const text=(x,y,s,c=navy)=>svg+='<text x="'+x+'" y="'+y+'" font-size="23" font-weight="600" fill="'+c+'" text-anchor="middle">'+s+'</text>'
+ for(let i=0;i<2;i++){
+ const d=i?a:0,k=16,X=i?332:82,H=i?h:ha
+ const pt=(x,y,z)=>[X+k*(x+(side?0:.49*y)+d*z),350-k*(H*z+(side?0:.36*y))]
+ const rect=z=>[pt(0,0,z),pt(8,0,z),pt(8,6,z),pt(0,6,z),pt(0,0,z)]
+ let l=rect(0),u=rect(1),v=rect(level/H)
+ if(!side){poly([l[1],l[2],u[2],u[1],l[1]],'#bdced9');poly(u,'#d5e2e9')}
+ poly([l[0],l[1],u[1],u[0],l[0]],'#eef5f8')
+ if(!side){poly([l[0],l[3],l[2]],'none','#6e8595',1.5,'6 5');poly([l[3],u[3]],'none','#6e8595',1.5,'6 5');poly(v,'#8be1cb',green,3)}
+ else {let x=X+k*d;poly([u[0],[x,350]],'none',green,3,'7 4');poly([[x,338],[x+12,338],[x+12,350]],'none',green,2);poly([v[0],v[1]],'none',green,5)}
+ text(i?463:168,397,(i?'B,  ':'A,  ')+H+' cm high')
+ }
+ text(320,38,'Cut at '+fmt(level)+' cm',green)
+ $('view').innerHTML=svg
+ $('desc').textContent='At this level, B’s section has shifted '+fmt(level*a/h)+' cm. '+(side?'The dashed altitude meets the base at a right angle. At zero shift it coincides with the edge.':'The green rectangles each cover 48 cm².')
+ $('view').setAttribute('aria-label','A is '+ha+' cm high and B is '+h+' cm high. '+$('desc').textContent)
+ $('readings').innerHTML='Base area <b>48 cm²</b><br>Height of B <b>'+h+' cm</b><br>Lateral edge of B <b>'+(Number.isInteger(Math.hypot(a,h))?'':'≈ ')+fmt(Math.hypot(a,h))+' cm</b>'
+ $('cut').setAttribute('aria-valuetext',fmt(level)+' centimeters above the base')
+}
+$('lock').onchange=()=>draw()
+for(let id of ['offset','ht','cut'])$(id).oninput=()=>draw(id!=='cut')
+$('reset').onclick=()=>{$('lock').checked=false;$('offset').value=5;$('ht').value=12;$('cut').value=50;side=false;toggleView();draw()}
+function toggleView(){$('change').setAttribute('aria-pressed',side);$('change').textContent=side?'Show solids':'Side view';draw(false)}
+$('change').onclick=()=>{side=!side;toggleView()}
+$('predict').onsubmit=e=>{
+ e.preventDefault()
+ const h=+$('ht').value,v=48*h,A=$('lock').checked?576:v
+ $('result').textContent=(+$('guess').value===v?'Correct. ':'Check the perpendicular height. ')+
+ 'B holds 48 × '+h+' = '+v+' cm³. '+(A===v?'A holds the same volume.':'A holds '+A+' cm³, so B holds '+Math.abs(v-A)+' cm³ '+(v>A?'more.':'less.'))
+}
+const qs=[
+['The lateral edge is 17 cm. The perpendicular distance between the bases is 15 cm. What is the height in cm?',15,'The altitude measures the shortest distance between the base planes.'],
+['A prism has a 9 cm by 5 cm base and height 6 cm. What is its volume in cm³?',270,'The base area is 45 cm². Multiply it by 6 cm.'],
+['A prism has volume 360 cm³ and base area 40 cm². How high is it in cm?',9,'Divide the volume by the base area to find the altitude.'],
+['A prism has a base area of 32 cm². Its height rises from 7 to 10 cm. How many cm³ does it gain?',96,'The increase in height is 3 cm. Each extra centimeter adds 32 cm³.']]
+function quiz(){
+ let won=new Set();$('score').textContent='0 of 4 correct';$('questions').innerHTML=''
+ qs.forEach(([q,v,reason],i)=>{
+ let el=document.createElement('article')
+ el.innerHTML='<form><label for="ans'+i+'">'+(i+1)+'. '+q+'</label><input type="number" step="any" required id="ans'+i+'"> <button>Check</button></form><p role="status"></p>'
+ $('questions').append(el)
+ el.querySelector('input').oninput=()=>{won.delete(i);el.lastChild.textContent='';$('score').textContent=won.size+' of 4 correct'}
+ el.firstChild.onsubmit=e=>{e.preventDefault();let ok=+$('ans'+i).value===v
+ if(ok)won.add(i);else won.delete(i)
+ el.lastChild.textContent=(ok?'Correct. ':'Try again. ')+reason
+ $('score').textContent=won.size+' of 4 correct'}
+ })
+}
+$('again').onclick=quiz;draw();quiz()
+</script></body></html>
