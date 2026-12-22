@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Saang Tray? for Grade 11</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="content.js"></script>
+    <script defer src="math.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#task">Skip to activity</a>
+    <header>
+      <div class="brand">
+        <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#125943" />
+          <path
+            d="M8 10h24v7a3 3 0 0 0 0 6v7H8v-7a3 3 0 0 0 0-6Z"
+            fill="#fffdf6"
+          />
+          <path d="M23 11v18" stroke="#125943" stroke-dasharray="3 2" /></svg
+        >Saang Tray?
+      </div>
+      <div class="tools">
+        <button id="teacher">Teacher view</button
+        ><button id="print">Print work</button><button id="reset">Reset</button>
+      </div>
+    </header>
+    <nav aria-label="Activity steps"></nav>
+    <main id="task" tabindex="-1"></main>
+    <p id="message" role="status"></p>
+    <div class="pager">
+      <button id="back">Back</button><button class="go" id="next">Next</button>
+    </div>
+    <footer>
+      <span>Samuel John E. Parreño</span
+      ><button id="credits">Sources and credits</button>
+    </footer>
+    <dialog aria-labelledby="dialogTitle">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="dialogTitle"></h2>
+      <div id="info"></div>
+    </dialog>
+    <section id="record"></section>
+  </body>
+</html>
